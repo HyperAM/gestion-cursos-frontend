@@ -49,4 +49,4 @@ La guía del primer parcial solicita una aplicación Angular y una API ASP.NET C
 
 ## Documentación
 
-La descripción del proyecto, su arquitectura, los componentes y los casos de prueba previstos está en [docs/INFORME.md](docs/INFORME.md).
+El documento académico también está disponible en [formato PDF](docs/Informe_Proyecto_Gestion_de_Cursos.pdf). La descripción en Markdown, arquitectura, componentes y casos de prueba previstos está en [docs/INFORME.md](docs/INFORME.md).
