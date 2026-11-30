@@ -1,0 +1,36 @@
+name: Generar informe PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/INFORME.md"
+      - "scripts/build-report.py"
+      - ".github/workflows/build-report.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar ReportLab
+        run: python -m pip install reportlab
+      - name: Generar PDF
+        run: python scripts/build-report.py
+      - name: Publicar PDF en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/Informe_Proyecto_Gestion_de_Cursos.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Generar informe PDF actualizado [skip ci]"
+            git push
+          fi
