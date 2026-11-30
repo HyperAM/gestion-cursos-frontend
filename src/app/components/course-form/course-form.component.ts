@@ -62,8 +62,8 @@ export class CourseFormComponent implements OnChanges {
     }
   }
 
-  guardar(esValido: boolean): void {
-    if (!esValido) return;
+  guardar(esValido: boolean | null): void {
+    if (esValido !== true) return;
     this.guardarCurso.emit({ nombre: this.nombre.trim(), docente: this.docente.trim(), activo: this.activo });
   }
 }
