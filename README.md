@@ -1,6 +1,6 @@
-# AulaCursos — Frontend
+# AulaCursos — Sistema web de gestión de cursos
 
-Aplicación de gestión académica desarrollada con Angular 17 y Bootstrap 5.3 para el proyecto integrador del primer parcial de Desarrollo de Aplicaciones Web Avanzado.
+Proyecto integrador del primer parcial de **Desarrollo de Aplicaciones Web Avanzado**.
 
 ## Información académica
 
@@ -11,25 +11,26 @@ Aplicación de gestión académica desarrollada con Angular 17 y Bootstrap 5.3 p
 - **Docente:** Ing. Joel Barba
 - **Integrantes:** Ariel Alejandro Mera Cedeño y Ángel Geovanny Cedeño Medina
 
-## Funcionalidades
+## Repositorios
 
-- Consulta de cursos con identificador, nombre, docente y estado.
-- Registro y edición de cursos mediante formulario.
-- Activación y desactivación de cursos.
-- Eliminación de registros con confirmación.
-- Resumen de cursos activos e inactivos.
-- Componentes standalone, interpolación, `*ngFor`, `*ngIf`, eventos y `ngModel`.
+- **Frontend Angular:** https://github.com/HyperAM/gestion-cursos-frontend
+- **Backend ASP.NET Core:** https://github.com/HyperAM/gestion-cursos-backend
 
-## Tecnologías
+## Frontend
 
-- Angular 17
-- TypeScript
-- Bootstrap 5.3
-- CSS
+Aplicación desarrollada con Angular 17, TypeScript y Bootstrap 5.3. Incluye encabezado, resumen de cursos, listado, formulario de registro y edición, cambio de estado y eliminación.
 
-## Instalación y ejecución
+### Funcionalidades y conceptos
 
-Se requiere Node.js compatible con Angular 17 y npm.
+- Componentes standalone.
+- Interpolación y directivas `*ngFor` y `*ngIf`.
+- Eventos `(click)` y enlace de datos `[(ngModel)]`.
+- Validación de campos del formulario.
+- Administración local en memoria.
+
+### Ejecución
+
+Requisitos: Node.js compatible con Angular 17 y npm.
 
 ```bash
 npm install
@@ -38,6 +39,14 @@ npm start
 
 La aplicación inicia en `http://localhost:4200`.
 
+## Backend
+
+El código de la API, los endpoints, la colección Postman y el script de validación se encuentran en el [repositorio backend](https://github.com/HyperAM/gestion-cursos-backend).
+
 ## Alcance
 
-Los datos del frontend se administran en memoria. En esta fase no se incorpora conexión HTTP con el backend, base de datos ni autenticación, conforme a los requerimientos del proyecto.
+La guía del primer parcial solicita una aplicación Angular y una API ASP.NET Core con operaciones CRUD sobre una lista en memoria. No requiere base de datos, Entity Framework Core, autenticación ni consumo del backend desde Angular mediante HttpClient.
+
+## Documentación
+
+La descripción del proyecto, su arquitectura, los componentes y los casos de prueba previstos está en [docs/INFORME.md](docs/INFORME.md).
