@@ -50,3 +50,7 @@ La guía del primer parcial solicita una aplicación Angular y una API ASP.NET C
 ## Documentación
 
 El documento académico también está disponible en [formato PDF](docs/Informe_Proyecto_Gestion_de_Cursos.pdf). La descripción en Markdown, arquitectura, componentes y casos de prueba previstos está en [docs/INFORME.md](docs/INFORME.md).
+
+## Evidencias de validación del backend
+
+La colección Postman se ejecutó mediante Newman en GitHub Actions. Los resultados reales de las cinco solicitudes están documentados en [el repositorio backend](https://github.com/HyperAM/gestion-cursos-backend/blob/main/docs/RESULTADOS_POSTMAN.md), junto con el [registro de ejecución](https://github.com/HyperAM/gestion-cursos-backend/actions/runs/46340123126).
