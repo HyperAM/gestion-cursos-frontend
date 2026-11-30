@@ -45,7 +45,7 @@ El backend se encuentra en [HyperAM/gestion-cursos-backend](https://github.com/H
 
 ### Endpoints
 
-| Método | Ruta | Propósito | Respuesta prevista |
+| Método | Ruta | Propósito | Respuesta obtenida |
 |---|---|---|---|
 | GET | `/api/cursos` | Consultar todos los cursos | 200 |
 | GET | `/api/cursos/{id}` | Consultar un curso | 200 / 404 |
@@ -55,11 +55,21 @@ El backend se encuentra en [HyperAM/gestion-cursos-backend](https://github.com/H
 
 ## 5. Validación de la API
 
-En la carpeta `postman` del repositorio backend se encuentra la colección `GestionCursos.postman_collection.json`, organizada para recorrer los cinco endpoints. Las solicitudes están preparadas con aserciones para revisar el código HTTP, la estructura de los datos y el identificador creado.
+La colección `postman/GestionCursos.postman_collection.json` del repositorio backend se ejecutó con Newman, el ejecutor de colecciones de Postman, mediante GitHub Actions. El flujo compiló la API, la inició en un entorno temporal de CI y recorrió las cinco operaciones HTTP.
 
-También se incluye `scripts/smoke-test.mjs`, que ejecuta solicitudes HTTP reales contra una API iniciada en `http://localhost:5000`. El script permite revisar GET de todos, GET por ID, POST, PUT, DELETE y la respuesta 404 posterior a la eliminación.
+### Resultados obtenidos
 
-Los códigos de la tabla corresponden a las respuestas previstas por los atributos y acciones implementados en el controlador. Para registrar resultados observados, la colección debe ejecutarse con la API en funcionamiento.
+| Operación | Método y ruta | Código HTTP | Duración |
+|---|---|---:|---:|
+| Consultar todos los cursos | GET `/api/cursos` | 200 OK | 72 ms |
+| Consultar un curso | GET `/api/cursos/1` | 200 OK | 13 ms |
+| Registrar un curso | POST `/api/cursos` | 201 Created | 26 ms |
+| Actualizar el curso creado | PUT `/api/cursos/4` | 204 No Content | 4 ms |
+| Eliminar el curso creado | DELETE `/api/cursos/4` | 204 No Content | 3 ms |
+
+La ejecución completó **5 solicitudes y 9 aserciones aprobadas, sin aserciones fallidas**. El registro con los cuerpos HTTP recibidos y el detalle de cada operación está disponible en [Resultados de validación de la API](https://github.com/HyperAM/gestion-cursos-backend/blob/main/docs/RESULTADOS_POSTMAN.md). También puede consultarse la [ejecución de GitHub Actions](https://github.com/HyperAM/gestion-cursos-backend/actions/runs/46340123126).
+
+El script `scripts/smoke-test.mjs` se conserva como alternativa para repetir las solicitudes desde un entorno con Node.js y la API iniciada.
 
 ## 6. Alcance
 
