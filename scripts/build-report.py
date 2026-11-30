@@ -108,7 +108,7 @@ while index < len(lines):
         for row_number, row in enumerate(raw_rows):
             style = styles["TableHead"] if row_number == 0 else styles["TableCell"]
             table_data.append([Paragraph(inline_markup(cell), style) for cell in row])
-        widths = [500 / len(table_data[0])] * len(table_data[0])
+        widths = [490 / len(table_data[0])] * len(table_data[0])
         table = Table(table_data, colWidths=widths, repeatRows=1, hAlign="LEFT")
         table.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#12344A")),
